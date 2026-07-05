@@ -1,0 +1,87 @@
+# ==========================================================================
+# Finventory — root .gitignore
+# Monorepo: /backend (Django) + /frontend (React/Vite) + /docs
+# ==========================================================================
+
+# --------------------------------------------------------------------------
+# Secrets & environment — NEVER commit real credentials
+# --------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+*.secret_key
+.secret_key
+!.env.example
+
+# --------------------------------------------------------------------------
+# Python / Django
+# --------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+build/
+develop-eggs/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Django runtime
+*.log
+db.sqlite3
+db.sqlite3-journal
+*.sqlite
+*.sqlite3
+media/
+staticfiles/
+backups/
+
+# Testing / coverage
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+coverage.xml
+*.cover
+
+# --------------------------------------------------------------------------
+# Node / Vite / frontend
+# --------------------------------------------------------------------------
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+
+# --------------------------------------------------------------------------
+# Editors / tooling / OS
+# --------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code / local agent tooling (machine-specific absolute paths)
+.claude/
+CLAUDE.local.md
+
+# Temporary office lock files
+~$*.docx
+~$*.xlsx

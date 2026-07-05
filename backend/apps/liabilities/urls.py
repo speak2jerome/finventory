@@ -1,0 +1,46 @@
+"""Liability URL patterns."""
+from django.urls import path
+
+from apps.liabilities.views import (
+    CCEMICreateView,
+    CCEMIListView,
+    CCPaymentView,
+    CCStatementGenerateView,
+    CCStatementListView,
+    DebtSummaryView,
+    LiabilityCalculationsView,
+    LiabilityCloseView,
+    LiabilityDetailView,
+    LiabilityForeclosureChargesView,
+    LiabilityGoalSeekScenariosView,
+    LiabilityGoalSeekView,
+    LiabilityListCreateView,
+    LiabilityPaymentRecordView,
+    LiabilityPaymentsListView,
+    LiabilityPayoffProjectionView,
+    LiabilityRestructureView,
+    LiabilitySimulateView,
+    RepaymentScheduleView,
+)
+
+urlpatterns = [
+    path("", LiabilityListCreateView.as_view(), name="liability-list-create"),
+    path("debt-summary/", DebtSummaryView.as_view(), name="debt-summary"),
+    path("<uuid:pk>/", LiabilityDetailView.as_view(), name="liability-detail"),
+    path("<uuid:pk>/payment/", LiabilityPaymentRecordView.as_view(), name="liability-payment"),
+    path("<uuid:pk>/payments/", LiabilityPaymentsListView.as_view(), name="liability-payments"),
+    path("<uuid:pk>/payoff-projection/", LiabilityPayoffProjectionView.as_view(), name="liability-payoff"),
+    path("<uuid:pk>/foreclosure-charges/", LiabilityForeclosureChargesView.as_view(), name="liability-foreclosure-charges"),
+    path("<uuid:pk>/close/", LiabilityCloseView.as_view(), name="liability-close"),
+    path("<uuid:pk>/restructure/", LiabilityRestructureView.as_view(), name="liability-restructure"),
+    path("<uuid:pk>/calculations/", LiabilityCalculationsView.as_view(), name="liability-calculations"),
+    path("<uuid:pk>/goal-seek/scenarios/", LiabilityGoalSeekScenariosView.as_view(), name="liability-goal-seek-scenarios"),
+    path("<uuid:pk>/goal-seek/", LiabilityGoalSeekView.as_view(), name="liability-goal-seek"),
+    path("<uuid:pk>/cc-statements/", CCStatementListView.as_view(), name="cc-statement-list"),
+    path("<uuid:pk>/cc-statements/generate/", CCStatementGenerateView.as_view(), name="cc-statement-generate"),
+    path("<uuid:pk>/cc-payment/", CCPaymentView.as_view(), name="cc-payment"),
+    path("<uuid:pk>/cc-emis/", CCEMIListView.as_view(), name="cc-emi-list"),
+    path("<uuid:pk>/cc-emis/create/", CCEMICreateView.as_view(), name="cc-emi-create"),
+    path("<uuid:pk>/repayment-schedule/", RepaymentScheduleView.as_view(), name="repayment-schedule"),
+    path("<uuid:pk>/simulate/", LiabilitySimulateView.as_view(), name="liability-simulate"),
+]

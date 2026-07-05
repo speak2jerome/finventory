@@ -1,0 +1,14 @@
+Hi {{ first_name }},
+
+For your security, your {{ site_name }} account has been temporarily
+locked after {{ attempts }} unsuccessful sign-in attempts.
+
+To unlock your account, please reset your password:
+{% if reset_url %}{{ reset_url }}{% else %}Visit the password reset page on {{ site_name }}.{% endif %}
+
+If you did not attempt to sign in, someone else may be trying to
+access your account. Please reset your password immediately and
+review your active sessions when you sign in.
+
+— The {{ site_name }} Team
+{{ site_name }} by {{ site_owner }}

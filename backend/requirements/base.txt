@@ -1,0 +1,17 @@
+Django>=5.1,<5.2
+djangorestframework>=3.15,<4.0
+djangorestframework-simplejwt>=5.3,<6.0
+django-filter>=24.0
+django-cors-headers>=4.4
+python-dateutil>=2.9
+pyxirr>=0.10
+# Environment variables
+python-dotenv>=1.0
+# Microsoft Graph email backend
+msal>=1.28.0
+requests>=2.31.0
+# In-process scheduler for daily DB backups
+django-apscheduler>=0.7,<1.0
+# Note: sqlparse is already a transitive dependency of Django but we use
+# it directly in apps/db_console/security.py for SQL sanitization.
+sqlparse>=0.5

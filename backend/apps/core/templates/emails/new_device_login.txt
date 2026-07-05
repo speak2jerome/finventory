@@ -1,0 +1,19 @@
+Hi {{ first_name }},
+
+Your {{ site_name }} account was just signed into from a device or
+location we haven't seen before:
+
+  Browser: {{ user_agent }}
+  IP address: {{ ip }}
+
+If this was you, you can safely ignore this email.
+
+If this WAS NOT you, your password may have been compromised. Please
+reset it immediately:
+{% if reset_url %}{{ reset_url }}{% endif %}
+
+You can also review and end your active sessions in Settings:
+{% if settings_url %}{{ settings_url }}{% endif %}
+
+— The {{ site_name }} Team
+{{ site_name }} by {{ site_owner }}

@@ -1,0 +1,19 @@
+Hi {{ first_name }},
+
+A request was made to enter the {{ site_name }} read-only DB console
+from your account.
+
+Use the code below to confirm and unlock the console:
+
+    {{ code }}
+
+This code will expire in {{ ttl_minutes }} minutes. Once unlocked,
+your DB console session is valid for 2 hours and is automatically
+revoked when you close the tab or navigate away.
+
+If you did not request this, ignore this email — no session will be
+opened. If you suspect someone else is trying to access your account,
+sign in and review your active sessions immediately.
+
+— The {{ site_name }} Team
+{{ site_name }} by {{ site_owner }}

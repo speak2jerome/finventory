@@ -1,0 +1,16 @@
+# Normalize line endings: store text as LF in the repo, check out native.
+* text=auto eol=lf
+
+# Explicit binary types (never normalize / diff as text)
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.woff binary
+*.woff2 binary
+*.docx binary
+*.sqlite3 binary
+
+# Shell scripts must stay LF even on Windows checkouts
+*.sh text eol=lf

@@ -1,0 +1,13 @@
+Hi {{ first_name }},
+
+Welcome to {{ site_name }}!
+
+Your account has been created successfully. You can sign in any time using
+the email address you registered with.
+
+{% if login_url %}Sign in here: {{ login_url }}{% endif %}
+
+If you did not create this account, please ignore this email.
+
+— The {{ site_name }} Team
+{{ site_name }} by {{ site_owner }}
